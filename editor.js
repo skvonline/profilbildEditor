@@ -10,11 +10,13 @@
   const download = document.getElementById('profile-download');
   const status = document.getElementById('profile-status');
   const brush = new Image();
-  const letteringFont = '800 124px "Baloo 2", sans-serif';
+  const letteringFont = '124px "Sriracha", cursive';
   let photo;
   let loadingPhoto = false;
+  let loadingFont = false;
   let brushReady = false;
   let selection = 0;
+  let fontRequest = 0;
 
   function draw() {
     const size = canvas.width;
@@ -74,7 +76,6 @@
       context.translate(center + radius * Math.cos(letterAngle), center + radius * Math.sin(letterAngle));
       context.rotate(letterAngle - Math.PI / 2);
       context.scale(letterScale, 1);
-      context.transform(1, 0, -0.12, 1, 0, 0);
       context.strokeText(letter, 0, 0);
       context.fillText(letter, 0, 0);
       context.restore();
@@ -131,7 +132,7 @@
   }
 
   function updateDownload() {
-    download.disabled = !photo || !brushReady || loadingPhoto;
+    download.disabled = !photo || !brushReady || loadingPhoto || loadingFont;
   }
 
   brush.addEventListener('load', () => {
@@ -179,7 +180,25 @@
     }
   });
 
-  text.addEventListener('change', draw);
+  async function refreshLettering() {
+    const request = ++fontRequest;
+    loadingFont = true;
+    updateDownload();
+    draw();
+    try {
+      await document.fonts.load(letteringFont, text.value);
+    } catch (error) {
+      console.warn('Schriftart konnte nicht geladen werden.', error);
+    } finally {
+      if (request === fontRequest) {
+        loadingFont = false;
+        draw();
+        updateDownload();
+      }
+    }
+  }
+
+  text.addEventListener('change', refreshLettering);
   crop.addEventListener('input', draw);
   download.addEventListener('click', () => {
     status.textContent = '';
@@ -200,6 +219,5 @@
     }, 'image/png');
   });
 
-  draw();
-  document.fonts.load(letteringFont).then(draw).catch(() => {});
+  refreshLettering();
 })();
