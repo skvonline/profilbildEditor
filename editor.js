@@ -89,13 +89,15 @@
 
     const outerRadius = center;
     const innerRadius = 2 * radius - outerRadius;
-    const lastX = center + radius * Math.cos(endAngle);
-    const left = Math.floor(center + outerRadius * Math.cos(startAngle) - 24);
+    const brushStart = Math.min(startAngle + 0.075, 2.98);
+    const brushEnd = endAngle - 0.075;
+    const lastX = center + radius * Math.cos(brushEnd);
+    const left = Math.floor(center + outerRadius * Math.cos(brushStart) - 24);
     const right = Math.ceil(lastX + 56);
     const width = right - left;
     const sourceLeft = brush.naturalWidth * 0.15;
     const sourceWidth = brush.naturalWidth * 0.68;
-    const upperTip = radius * Math.sin(startAngle) - 74;
+    const upperTip = radius * Math.sin(brushStart) - 74;
 
     context.save();
     context.globalAlpha = 0.94;
