@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKV | Profilbild-Editor</title>
+  <link rel="icon" href="https://www.skvonline.de/src/img/logo.png">
+  <link rel="stylesheet" href="https://www.skvonline.de/src/css/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&amp;display=swap">
+  <link rel="stylesheet" href="./editor.css">
+  <script defer src="https://www.skvonline.de/src/js/elements/core.js"></script>
+  <script defer src="https://www.skvonline.de/src/js/elements/events.js"></script>
+  <script defer src="https://www.skvonline.de/src/js/elements/header.js"></script>
+  <script defer src="./components.js"></script>
+  <script defer src="./editor.js"></script>
+</head>
+<body>
+  <div id="header-component"></div>
+  <main class="section legal-page">
+    <section class="container legal-card profile-editor" aria-labelledby="editor-title">
+      <h1 id="editor-title">Dein SKV-Profilbild</h1>
+      <div class="profile-editor__layout">
+        <figure class="profile-preview">
+          <canvas id="profile-preview" width="1080" height="1080" aria-label="Vorschau des Profilbilds"></canvas>
+          <figcaption>Runde Profilansicht</figcaption>
+        </figure>
+        <div class="profile-controls">
+          <label for="profile-photo">Foto auswählen</label>
+          <input id="profile-photo" type="file" accept="image/*" aria-describedby="photo-help">
+          <small id="photo-help">Dein Foto bleibt auf deinem Gerät.</small>
+          <label for="profile-text">Schriftzug</label>
+          <select id="profile-text">
+            <option value="#teamSKV">#teamSKV</option>
+            <option value="#ichBinEinSandorianer">#ichBinEinSandorianer</option>
+            <option value="Sandoria Hellau!">Sandoria Hellau!</option>
+            <option value="#SKVimHerzen">#SKVimHerzen</option>
+            <option value="#wirSindSandoria">#wirSindSandoria</option>
+            <option value="#SKVfürImmer">#SKVfürImmer</option>
+          </select>
+          <fieldset id="profile-crop" disabled>
+            <legend>Bildausschnitt</legend>
+            <label for="profile-zoom">Zoom</label>
+            <input id="profile-zoom" type="range" min="1" max="3" step="0.01" value="1">
+            <label for="profile-x">Horizontal verschieben</label>
+            <input id="profile-x" type="range" min="-100" max="100" value="0">
+            <label for="profile-y">Vertikal verschieben</label>
+            <input id="profile-y" type="range" min="-100" max="100" value="0">
+          </fieldset>
+          <button class="btn" id="profile-download" type="button" disabled>Profilbild herunterladen</button>
+          <p id="profile-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="footer-component"></div>
+</body>
+</html>
